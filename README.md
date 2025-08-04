@@ -1,7 +1,7 @@
 ## How to run the solution
 
 1. Create a Python virtual environment.
-    - Please try to use Python 3.12 to ensure maximum reproducibility
+    - Please try to use **Python 3.12** to ensure maximum reproducibility
     - Navigate to your project folder - `cd path/to/your/project`
     - Create the virtual environment - `python3 -m venv comity-venv`
     - Activate the virtual environment - `source comity-venv/bin/activate`
