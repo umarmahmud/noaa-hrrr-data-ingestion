@@ -6,6 +6,7 @@ from botocore.exceptions import ClientError
 from concurrent.futures import ThreadPoolExecutor
 import argparse
 from dotenv import load_dotenv
+from tqdm import tqdm
 
 load_dotenv()
 
@@ -43,7 +44,11 @@ def main():
     os.makedirs(GRIB_DIR, exist_ok=True)
     paths = get_download_paths(args.run_date, args.num_hours)
     with ThreadPoolExecutor(max_workers=MAX_WORKERS_THREADS) as executor:
-        executor.map(lambda args: download_grib_file(*args), paths)
+        list(tqdm(
+            executor.map(lambda args: download_grib_file(*args), paths),
+            total=len(paths),
+            desc="Downloading GRIB files"
+        ))
 
 
 if __name__ == "__main__":

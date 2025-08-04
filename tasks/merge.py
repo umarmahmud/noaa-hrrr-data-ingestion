@@ -17,10 +17,9 @@ def merge_parquet_files(parquet_dir):
     if not files:
         raise FileNotFoundError(f"No .parquet files found in: {parquet_dir}")
     
-    print(f"Found {len(files)} parquet files.")
+    print(f"Merging {len(files)} parquet files...")
     dfs = [pd.read_parquet(f) for f in files]
     merged_df = pd.concat(dfs, ignore_index=True)
-    print(f"Merged DataFrame shape before deduplication: {merged_df.shape}")
     return merged_df
 
 
@@ -28,7 +27,7 @@ def insert_into_duckdb(df, db_path, table_name="grib_data"):
     """Inserts deduplicated rows into DuckDB table, avoiding duplicates."""
     """for lat/lon clustered together, we might have duplicate entries"""
     df = df.drop_duplicates()
-    print(f"DataFrame shape after deduplication: {df.shape}")
+    print(f"Inserting {df.shape[0]} rows into DB...")
 
     con = duckdb.connect(db_path)
 
@@ -47,7 +46,6 @@ def insert_into_duckdb(df, db_path, table_name="grib_data"):
     """)
 
     con.close()
-    print("✅ Unique data inserted into DuckDB.")
 
 
 def post_processing():
@@ -72,6 +70,7 @@ def main():
         df = merge_parquet_files(PARQUET_DIR)
         insert_into_duckdb(df, f'{DUCKDB_DIR}/data.db')
         post_processing()
+        print("DONE ✅")
     except Exception as e:
         print(f"❌ Error: {e}", file=sys.stderr)
         sys.exit(1)

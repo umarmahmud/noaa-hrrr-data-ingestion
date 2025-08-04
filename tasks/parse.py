@@ -8,6 +8,7 @@ import argparse
 from dotenv import load_dotenv
 import ast
 import time
+from tqdm import tqdm
 
 load_dotenv()
 
@@ -90,7 +91,7 @@ def parse_grib_file(file_path, lat, lon):
 
 def main():
     os.makedirs(PARQUET_DIR, exist_ok=True)
-    for coords in range(len(coords_list)):
+    for coords in tqdm(range(len(coords_list)), desc="Parsing GRIB files"):
         latlon = coords_list[coords].split(',')
         lat = float(latlon[0])
         lon = float(latlon[1])
